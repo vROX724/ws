@@ -1,19 +1,20 @@
-steps:
-  # Checkout repository
-  - uses: actions/checkout@v5
 
-  # Setup Node.js 20
-  - name: Setup Node.js
-    uses: actions/setup-node@v5
-    with:
-      node-version: 20
+name: Windows 11
 
-  # Run a one-line script
-  - name: Run a one-line script
-    run: echo Hello, world!
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
-  # Run a multi-line script
-  - name: Run a multi-line script
-    run: |
-      echo Add other actions to build,
-      echo test, and deploy your project.
+jobs:
+  windows:
+    runs-on: windows-11-arm
+    timeout-minutes: 360
+
+    steps:
+      - name: Check Windows 11
+        shell: pwsh
+        run: |
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsArchitecture
+          Write-Host "Windows 11 is running!"
