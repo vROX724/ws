@@ -2,11 +2,11 @@ steps:
   # Checkout repository
   - uses: actions/checkout@v5
 
-  # Setup Node.js 24
+  # Setup Node.js 20
   - name: Setup Node.js
     uses: actions/setup-node@v5
     with:
-      node-version: 24
+      node-version: 20
 
   # Run a one-line script
   - name: Run a one-line script
